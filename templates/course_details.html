@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="cardx">
+      {% if course['image_path'] %}
+        <img class="details-cover mb-3" src="{{ url_for('static', filename=course['image_path']) }}" alt="{{ course['title'] }}">
+      {% endif %}
+      <h2>{{ course['title'] }}</h2>
+      <p class="muted">{{ course['description'] }}</p>
+      <div class="d-flex gap-2 flex-wrap"><span class="badge text-bg-info">{{ course['category'] }}</span><span class="badge text-bg-secondary">{{ course['duration'] }}</span><span class="badge text-bg-secondary">{{ course['level'] }}</span><span class="badge text-bg-success">{{ course['price'] }} EGP</span></div>
+    </div>
+    <div class="cardx mt-4"><h4>الدروس</h4>{% for l in lessons %}<div class="lesson-row"><div><b>{{ l['sort_order'] }}. {{ l['title'] }}</b><p class="muted mb-0">{{ l['content'] }}</p>{% if l['video_url'] %}<a href="{{ l['video_url'] }}" target="_blank">فتح الفيديو</a>{% endif %}</div>{% if enrollment and enrollment['status']=='approved' %}<form method="post" action="{{ url_for('complete_lesson', lesson_id=l['id']) }}"><button class="btn btn-sm {% if l['id'] in done_lessons %}btn-success{% else %}btn-outline-light{% endif %}">{% if l['id'] in done_lessons %}مكتمل{% else %}علّم كمكتمل{% endif %}</button></form>{% endif %}</div>{% else %}<p class="muted">لا توجد دروس بعد.</p>{% endfor %}</div>
+  </div>
+  <div class="col-lg-4"><div class="cardx"><h4>الاشتراك</h4>{% if not current_user %}<a class="btn btn-main w-100" href="{{ url_for('login') }}">سجل دخولك للاشتراك</a>{% elif enrollment and enrollment['status']=='approved' %}<div class="alert alert-success">الكورس مفعل عندك.</div>{% elif enrollment and enrollment['status']=='pending' %}<div class="alert alert-warning">طلبك قيد المراجعة.</div>{% else %}<p class="muted">حوّل على فودافون كاش رقم 01097064891 ثم اكتب بيانات العملية.</p><form method="post" action="{{ url_for('buy_course', course_id=course['id']) }}"><input class="form-control mb-2" name="wallet_number" placeholder="رقم المحفظة التي حولت منها"><input class="form-control mb-2" name="transaction_ref" placeholder="رقم العملية"><textarea class="form-control mb-2" name="note" placeholder="ملاحظة اختيارية"></textarea><button class="btn btn-main w-100">إرسال طلب الدفع</button></form>{% endif %}</div></div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="cardx">
+  <h2>{% if course %}تعديل كورس{% else %}إضافة كورس{% endif %}</h2>
+  <form method="post" enctype="multipart/form-data" class="row g-3">
+    <div class="col-md-6"><input class="form-control" name="title" placeholder="اسم الكورس" value="{{ course['title'] if course else '' }}" required></div>
+    <div class="col-md-3"><input class="form-control" name="price" type="number" placeholder="السعر" value="{{ course['price'] if course else '' }}" required></div>
+    <div class="col-md-3"><input class="form-control" name="duration" placeholder="المدة" value="{{ course['duration'] if course else '' }}"></div>
+    <div class="col-md-4"><select class="form-select" name="category"><option>AI</option><option>Marketing</option><option>Montage</option><option>Cyber</option><option>Programming</option></select></div>
+    <div class="col-md-4"><input class="form-control" name="level" placeholder="المستوى" value="{{ course['level'] if course else '' }}"></div>
+    <div class="col-md-4"><input class="form-control" name="image_icon" placeholder="أيقونة احتياطية مثل fa-robot" value="{{ course['image_icon'] if course else 'fa-graduation-cap' }}"></div>
+    <div class="col-md-8">
+      <label class="form-label">صورة الكورس</label>
+      <input class="form-control" name="course_image" type="file" accept="image/png,image/jpeg,image/jpg,image/gif,image/webp">
+      <small class="muted">الصيغ المدعومة: JPG / PNG / WEBP / GIF</small>
+    </div>
+    <div class="col-md-4"><label class="form-label">حالة الكورس</label><select class="form-select" name="status"><option value="available">available</option><option value="soon">soon</option><option value="closed">closed</option></select></div>
+    {% if course and course['image_path'] %}
+    <div class="col-12">
+      <p class="mb-2">الصورة الحالية:</p>
+      <img src="{{ url_for('static', filename=course['image_path']) }}" style="max-width:220px;border-radius:16px;border:1px solid rgba(255,255,255,.15);">
+    </div>
+    {% endif %}
+    <div class="col-12"><textarea class="form-control" name="description" rows="4" placeholder="الوصف">{{ course['description'] if course else '' }}</textarea></div>
+    <div class="col-12"><button class="btn btn-main">حفظ</button></div>
+  </form>
+</div>
+{% endblock %}

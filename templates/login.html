@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}تسجيل الدخول | TechGen{% endblock %}
+{% block content %}
+<div class="auth-box">
+  <h2 data-ar="تسجيل الدخول" data-en="Login">تسجيل الدخول</h2>
+  <p class="muted" data-ar="ادخل بيانات حسابك للوصول إلى صفحتك التعليمية." data-en="Enter your account details to access your learning dashboard.">ادخل بيانات حسابك للوصول إلى صفحتك التعليمية.</p>
+  <form method="post">
+    <input class="form-control mb-3" name="email" placeholder="Email" required>
+    <input class="form-control mb-3" name="password" type="password" placeholder="Password" required>
+    <button class="btn btn-main w-100" data-ar="دخول" data-en="Login">دخول</button>
+  </form>
+</div>
+{% endblock %}
